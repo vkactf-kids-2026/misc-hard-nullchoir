@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нейтральный провод · Радиоузел «Полынья»</title>
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script defer src="/ui.js"></script>
+  <script defer src="/panel.js"></script>
+</head>
+<body data-game="nullchoir">
+  <header class="masthead"><div class="shell">
+    <span class="station">РАДИОУЗЕЛ «ПОЛЫНЬЯ»</span><span class="mode">АВАРИЙНАЯ ФОНОТЕКА</span>
+  </div></header>
+  <main class="shell">
+    <div class="hero">
+      <div><h1>Нейтральный провод</h1>
+      <p>Во время последнего сеанса линия упала. Дежурный перевёл телеметрию на стереорегистратор, уже занятый контрольным тоном. Получите запись и восстановите сообщение указанного позывного.</p></div>
+      <button id="new-case" class="primary" type="button">Получить запись</button>
+    </div>
+    <p class="note">Паспорт тракта и таблица синхронизации находятся во вложениях задания.</p>
+    <div id="workspace" hidden>
+      <div class="ticket"><span class="label">Запись</span><code id="case-number"></code></div>
+      <section class="panel">
+        <h2>Аварийный сеанс</h2>
+        <dl class="data"><dt>Целевой позывной</dt><dd id="callsign"></dd></dl>
+        <audio id="audio" controls preload="none" aria-label="Стереозапись"></audio>
+        <a id="take" class="button" download="recording.wav">Скачать WAV</a>
+      </section>
+      <section class="panel">
+        <h2>Восстановленное сообщение</h2>
+        <form id="submission">
+          <label for="answer">48 сырых байтов в нижнем hex</label>
+          <textarea id="answer" maxlength="96" spellcheck="false" required></textarea>
+          <button>Проверить</button>
+        </form>
+      </section>
+    </div>
+    <output id="result" aria-live="polite"></output>
+  </main>
+</body>
+</html>

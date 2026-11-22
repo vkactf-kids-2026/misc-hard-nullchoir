@@ -1,0 +1,16 @@
+:root {
+  --bg: #0d170d;
+  --panel: #192618;
+  --line: #45623b;
+  --ink: #f0f4de;
+  --muted: #b9c9ad;
+  --accent: #c7f47e;
+}
+body {
+  background: repeating-linear-gradient(90deg, #c1ff9a0a 0 1px, transparent 1px 24px),
+    radial-gradient(ellipse at 80% 0%, #283e24, transparent 56%), var(--bg);
+}
+.mode::before { content: "▷ "; color: var(--accent); }
+.note { border-left: 2px solid var(--accent); padding-left: 0.9rem; color: var(--muted); }
+audio { display: block; max-width: 100%; margin: 0.8rem 0 1rem; }
+.panel .button { display: inline-block; }

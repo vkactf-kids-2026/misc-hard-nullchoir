@@ -1,0 +1,28 @@
+name: misc_imp_nullchoir
+services:
+  nullchoir:
+    read_only: true
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    build: .
+    env_file:
+      - .env
+    ports:
+      - target: 8000
+        published: "${HOST_PORT:-8004}"
+        host_ip: "${LISTEN_HOST:-0.0.0.0}"
+        protocol: tcp
